@@ -25,7 +25,7 @@ group :development, :test do
   # Structural duplication (`rake flay`).
   gem "flay", "~> 2.14", require: false
   # Method complexity (`rake flog`).
-  gem "flog", "~> 4.9", require: false
+  gem "flog", "~> 4.10", require: false
   # Mutation testing with the RSpec suite (`rake mutant`, .mutant.yml).
   gem "mutant-rspec", "~> 0.17", require: false
   # Runs the verification tasks (Rakefile).
