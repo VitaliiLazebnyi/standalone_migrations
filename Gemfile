@@ -35,7 +35,7 @@ group :development, :test do
   # The test suite (spec/).
   gem "rspec", "~> 3.13", require: false
   # The linter and formatter (`rake rubocop`, .rubocop.yml), and its plugins below.
-  gem "rubocop", "~> 1.92", require: false
+  gem "rubocop", "~> 1.93", require: false
   # Lints the Ruby code blocks of the Markdown files.
   gem "rubocop-md", "~> 3.0", require: false
   # Performance cops.
