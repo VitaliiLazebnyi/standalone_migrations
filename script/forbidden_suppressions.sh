@@ -49,7 +49,7 @@ check 'Sorbet sigil weaker than strict' 'typed: *(false|ignore|true)$' "${strict
 # Files that exist only to hold exceptions.
 for exception_file in .rubocop_todo.yml .reek.yml config.reek .trivyignore .trivyignore.yaml .gitleaksignore \
   .hadolint.yaml .hadolint.yml .markdownlintignore _typos.toml typos.toml .typos.toml .simplecov; do
-  if printf '%s\n' "${files}" | grep -qx -- "${exception_file}"; then
+  if grep -qx -- "${exception_file}" <<<"${files}"; then
     printf 'Forbidden (exception file): %s\n\n' "${exception_file}"
     status=1
   fi
