@@ -293,7 +293,7 @@ jobs:
           disable-telemetry: true
           allowed-endpoints: >-
             auth.docker.io:443
-            dl-cdn.alpinelinux.org:443
+            cdn.alpinelinux.org:443
             github.com:443
             index.rubygems.org:443
             production.cloudfront.docker.com:443
