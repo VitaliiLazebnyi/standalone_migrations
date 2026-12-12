@@ -48,7 +48,7 @@ The other checks:
 
 | Check | Gate |
 | --- | --- |
-| `mutant` | mutation testing on Ruby 3.3.13 (see the hold below); every mutation must be killed. Set `MUTANT_RUBY_BIN` to the directory of that Ruby when it is not first on `PATH` |
+| `mutant` | mutation testing on Ruby 3.3.14 (see the hold below); every mutation must be killed. Set `MUTANT_RUBY_BIN` to the directory of that Ruby when it is not first on `PATH` |
 | `outdated` | every dependency at its newest release, except the documented holds |
 | `scorecard` | every dependency at OpenSSF Scorecard 3 or above, except the allowlist |
 | `actionlint` | the workflows (actionlint also runs ShellCheck on every `run:` script) |
@@ -89,14 +89,14 @@ that is no longer needed. (The dependency review action only knows one global
 warning level, so its own Scorecard warnings are turned off in favour of this
 check.)
 
-**Hold: mutation testing runs on Ruby 3.3.13, not on `.ruby-version`.** The
+**Hold: mutation testing runs on Ruby 3.3.14, not on `.ruby-version`.** The
 newest mutant (0.17.1, and its `main` branch as of 2026-10-28) requires
 `parser/current` (`ruby/lib/mutant.rb`) and depends on `parser ~> 3.3.10`;
 unparser 0.9.0 requires it too. The newest parser (3.3.13.0) has no grammar
 past Ruby 3.3, and its `lib/parser/current.rb` prints
-`warning: parser/current is loading parser/ruby33, ... but you are running 4.0.9`
+`warning: parser/current is loading parser/ruby33, ... but you are running 4.0.10`
 for any other Ruby. Running mutant on Ruby 4.0 would therefore mean silencing a
-warning, which this repository forbids. Mutation testing runs on Ruby 3.3.13
+warning, which this repository forbids. Mutation testing runs on Ruby 3.3.14
 with `mutant.gemfile` (the main Gemfile with that Ruby, installed from the
 versions of `Gemfile.lock`); `rake outdated` keeps that Ruby the newest 3.3
 release. Mutation runs are slow; while iterating, run one subject at a time,

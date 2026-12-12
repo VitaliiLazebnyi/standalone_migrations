@@ -25,7 +25,7 @@ group :development, :test do
   # Structural duplication (`rake flay`).
   gem "flay", "~> 2.14", require: false
   # Method complexity (`rake flog`).
-  gem "flog", "~> 4.9", require: false
+  gem "flog", "~> 4.10", require: false
   # Mutation testing with the RSpec suite (`rake mutant`, .mutant.yml).
   gem "mutant-rspec", "~> 0.17", require: false
   # Runs the verification tasks (Rakefile).
@@ -35,7 +35,7 @@ group :development, :test do
   # The test suite (spec/).
   gem "rspec", "~> 3.13", require: false
   # The linter and formatter (`rake rubocop`, .rubocop.yml), and its plugins below.
-  gem "rubocop", "~> 1.92", require: false
+  gem "rubocop", "~> 1.93", require: false
   # Lints the Ruby code blocks of the Markdown files.
   gem "rubocop-md", "~> 3.0", require: false
   # Performance cops.
@@ -45,7 +45,7 @@ group :development, :test do
   # Rakefile cops.
   gem "rubocop-rake", "~> 0.7", require: false
   # RSpec cops.
-  gem "rubocop-rspec", "~> 3.10", require: false
+  gem "rubocop-rspec", "~> 3.11", require: false
   # Sorbet sigil and signature cops.
   gem "rubocop-sorbet", "~> 0.17", require: false
   # Thread-safety cops.
