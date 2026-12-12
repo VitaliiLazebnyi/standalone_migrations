@@ -8,4 +8,4 @@
 # requirement replaced (Bundler keeps the last `ruby` declaration).
 eval_gemfile "Gemfile"
 
-ruby "3.3.13"
+ruby "3.3.14"

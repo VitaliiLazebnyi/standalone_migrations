@@ -21,17 +21,17 @@ an **existing/production** database under migration control in one step —
 
 ```text
 ┌──────────────────────────┐         ┌────────────────────────────┐
-│  app  (ruby:4.0.9-alpine) │         │  db  (postgres:18.6)        │
+│  app  (ruby:4.0.10-alpine)│         │  db  (postgres:19.0)         │
 │                           │  TCP    │                             │
 │  • activerecord 8.1.4.1   │ ──5432─▶│  database: app_development  │
-│  • pg 1.7.0               │         │  user/pass: app / secret    │
+│  • pg 1.7.1               │         │  user/pass: app / secret    │
 │  • bin/db CLI             │         │                             │
 │  • db/migrate/*.rb        │         │  volume: pgdata ───────────┐│
 └──────────────────────────┘         └─────────────────────────────┘│
                                        data persists across restarts ┘
 ```
 
-* **`db` service** — PostgreSQL 18. Its data directory lives on the named
+* **`db` service** — PostgreSQL 19. Its data directory lives on the named
   volume `pgdata`, so **stopping/restarting the container keeps all data**.
   The volume is only removed by an explicit `docker compose down -v`.
 * **`app` service** — a Ruby 4.0 container holding the migration code and the
@@ -39,12 +39,12 @@ an **existing/production** database under migration control in one step —
   It runs as an unprivileged user with your uid/gid (the Makefile passes them),
   so files it writes through the bind mount belong to you.
 
-### Versions (latest as of October 2026)
+### Versions (latest as of December 2026)
 
-* Ruby **4.0.9** (`ruby:4.0.9-alpine3.24`, pinned by digest)
-* PostgreSQL **18.6** (`postgres:18.6`, Debian-based, pinned by digest)
+* Ruby **4.0.10** (`ruby:4.0.10-alpine3.25`, pinned by digest)
+* PostgreSQL **19.0** (`postgres:19.0`, Debian-based, pinned by digest)
 * activerecord **8.1.4.1**
-* pg **1.7.0**
+* pg **1.7.1**
 
 Exact gem versions are pinned in the committed **`Gemfile.lock`**, so every
 build is reproducible. After changing the `Gemfile`, regenerate it with
@@ -56,8 +56,8 @@ the updates.
 ### Upgrading from the PostgreSQL 16 setup
 
 Earlier versions of this project ran PostgreSQL 16, whose data files a
-PostgreSQL 18 server cannot open. The `pgdata` volume is now mounted at
-`/var/lib/postgresql` (PostgreSQL 18 images keep their data in a
+PostgreSQL 19 server cannot open. The `pgdata` volume is now mounted at
+`/var/lib/postgresql` (PostgreSQL 18+ images keep their data in a
 version-specific directory below it), so an old volume is left untouched and
 the server starts with an empty database. Either rebuild the example data with
 `make reset`, or `pg_dump` your data with the old setup first and restore it
@@ -221,7 +221,7 @@ docker compose exec db psql -U app -d app_development -c "SELECT email FROM user
 
 ```text
 docker-compose.yml          # db + app services, pgdata volume
-Dockerfile                  # ruby:4.0.9-alpine + postgresql18-client, non-root
+Dockerfile                  # ruby:4.0.10-alpine + postgresql19-client, non-root
 Gemfile                     # activerecord, pg (+ the verification tooling)
 config/database.yml         # connection (env-driven)
 Makefile                    # `make` shortcuts (setup / migrate / console / reset / test / ...)
@@ -252,7 +252,7 @@ any outbound connection the job does not list, with a timeout and read-only
 permissions unless it says otherwise. `script/check` runs the same checks
 locally:
 
-* **CI** — the RSpec suite against PostgreSQL 18 (100% line and branch
+* **CI** — the RSpec suite against PostgreSQL 19 (100% line and branch
   coverage, Ruby warnings are errors), RuboCop with every cop enabled, the
   inline-suppression scan, Sorbet, YARD (100% documented, private objects
   included), Reek, Flay, Flog, the outdated-dependencies check,
