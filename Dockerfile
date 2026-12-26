@@ -5,7 +5,7 @@
 # stages use the same base, pinned by digest (Dependabot keeps it current).
 
 # --- gems: compile the native extensions (bigdecimal, json) -------------------
-FROM ruby:4.0.10-alpine3.25@sha256:294cab5dbc32381ed9d810b630ec09ab601c675247388f30d98d268677e17a8b AS gems
+FROM ruby:4.0.10-alpine3.25@sha256:2683bb75460193a2a7c3bb63189929587a224bcdeeb01247361350a588969208 AS gems
 
 # A C toolchain for the gems with native extensions (the pg gem ships
 # precompiled, with its own libpq, so no libpq-dev is needed), and the newest
@@ -24,7 +24,7 @@ RUN bundle install --jobs 4 --retry 3 \
     && rm -rf /usr/local/bundle/cache
 
 # --- runtime ----------------------------------------------------------------
-FROM ruby:4.0.10-alpine3.25@sha256:294cab5dbc32381ed9d810b630ec09ab601c675247388f30d98d268677e17a8b
+FROM ruby:4.0.10-alpine3.25@sha256:2683bb75460193a2a7c3bb63189929587a224bcdeeb01247361350a588969208
 
 # psql (`db console`) and pg_isready (bin/entrypoint.sh), matching the
 # PostgreSQL 19 server of docker-compose.yml.
