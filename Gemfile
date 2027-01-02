@@ -51,7 +51,7 @@ group :development, :test do
   # Thread-safety cops.
   gem "rubocop-thread_safety", "~> 0.8", require: false
   # The 100% line and branch coverage gate (spec/spec_helper.rb).
-  gem "simplecov", "~> 1.3", require: false
+  gem "simplecov", "~> 1.4", require: false
   # The Sorbet type checker (`rake typecheck`).
   gem "sorbet", "~> 0.6", require: false
   # The API documentation and its 100% coverage gate (`rake yard`).
